@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Parallaxativf: Parallaxative video feedback (vf) creates autostereograms</title>
+<title>Parallax@vf: Parallax @ video feedback (vf) creates autostereograms</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23101010'/%3E%3C/svg%3E">
 <script type="importmap">
 {
@@ -855,7 +855,7 @@ document
                 const url = URL.createObjectURL(blob);
                 const download = document.createElement("a");
                 download.href = url;
-                download.download = "misfeedback.png";
+                download.download = "parallax@vf.png";
                 download.click();
                 window.setTimeout(
                     () => URL.revokeObjectURL(url),
@@ -943,7 +943,8 @@ const observerCamera =
     );
 
 const initialObserverCameraPosition =
-    new THREE.Vector3(12,7,-6);
+    new THREE.Vector3(7,6,-4);
+    // new THREE.Vector3(12,7,-6);
 observerCamera.position.copy(initialObserverCameraPosition);
 observerCamera.lookAt(0,0,zA);
 
@@ -2455,7 +2456,7 @@ const texturedObject =
     );
 
 texturedObject.scale.set(
-    panelHeight*getTextureAspect(initialPanelMaterial.map),
+    panelWidth,
     panelHeight,
     1
 );
@@ -2463,8 +2464,9 @@ texturedObject.visible = true;
 texturedObject.position.set(
     panelWidth*0.5,
     0,
-    29.9
+    30-0.5*panelWidth
 );
+texturedObject.rotation.set(0, THREE.MathUtils.degToRad(90), 0);
 scene.add(texturedObject);
 texturedObject.layers.enable(projectorOccluderLayer);
 
@@ -3569,7 +3571,7 @@ function createCameraLabel(text, color)
     const context =
         canvas.getContext("2d");
 
-    canvas.width = 512;
+    canvas.width = 0.6*512;
     canvas.height = 128;
     context.fillStyle = "rgba(0, 0, 0, 0.75)";
     context.fillRect(0, 0, canvas.width, canvas.height);
@@ -3589,7 +3591,8 @@ function createCameraLabel(text, color)
         })
     );
 
-    label.scale.set(1.6, 0.4, 1);
+    const labelWidth = 2;
+    label.scale.set(labelWidth, canvas.height/canvas.width*labelWidth, 1);
     label.layers.set(2);
     return label;
 }
@@ -3856,9 +3859,9 @@ function updateBaseline()
     );
 
     cameraLabel.position.copy(cameraMarker.position);
-    cameraLabel.position.y += 0.35;
+    cameraLabel.position.y += 2*0.35;
     projectorLabel.position.copy(projectorMarker.position);
-    projectorLabel.position.y += 0.35;
+    projectorLabel.position.y += 2*0.35;
 
     uniforms.projectorViewMatrix.value.copy(
         projector.matrixWorldInverse
