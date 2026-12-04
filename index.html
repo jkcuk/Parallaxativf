@@ -339,7 +339,7 @@ label{
     <label>
         <input id="projectorEnabled"
                type="checkbox">
-        Projector on
+        Projector on (lights off)
     </label>
     <fieldset>
         <legend>Projector source</legend>
@@ -1021,7 +1021,7 @@ const autostereogramFrame =
     new THREE.LineLoop(
         autostereogramFrameGeometry,
         new THREE.LineBasicMaterial({
-            color: 0x66ff66,
+            color: 0xffffff,
             toneMapped: false
         })
     );
@@ -3993,6 +3993,11 @@ function animate(timestamp)
         lastFeedbackFrameTime === null ||
         timestamp - lastFeedbackFrameTime >= feedbackFrameDelay;
 
+    if(projectorOn && shouldProject)
+    {
+        renderProjectorVisibility();
+    }
+
     if(projectorOn && shouldProject && shouldProjectThisFrame)
     {
         lastFeedbackFrameTime = timestamp;
@@ -4041,7 +4046,6 @@ function animate(timestamp)
             projectionUniforms.textureMode.value = 0;
         }
 
-        renderProjectorVisibility();
         updateCameraKeystoneTransform();
         renderer.setRenderTarget(projectedTarget);
         renderer.clear();
